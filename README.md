@@ -24,6 +24,9 @@ Automated benchmarking tool for Cities: Skylines II. Tests individual graphics s
 | `src/ods.py` | ODS spreadsheet generation |
 | `src/text_report.py` | Plain-text report generation |
 | `src/utils.py` | Helpers (random results, FPS extraction) |
+| `check_presets.py` | Compares the game's graphics presets with `config.json` |
+| `src/check_presets.py` | Preset checker implementation |
+| `PRESETS.md` | Where the presets live in the game and how to read them |
 | `config.json` | All settings, variants, and configuration |
 | `styles_template.xml` | ODS styles template |
 | `manifest_template.xml` | ODS manifest template |
@@ -91,6 +94,17 @@ Example: `1.6.0f1_26-06-2026_benchmark_results.ods`
 - **`non_tested_defaults`** — Settings not benchmarked but preserved (MotionBlur, Texture)
 - **`recommended_values`** — Values for the "recommended settings" final test
 
+## After a Game Update
+
+Graphics presets are hardcoded in the game and may change with any update. Check them before benchmarking a new version:
+
+```bash
+pip install dnfile dncil
+python check_presets.py
+```
+
+It reports every value in `config.json` that no longer matches the game. See [PRESETS.md](PRESETS.md) for details.
+
 ## Paths
 
 The script auto-detects paths from the `LOCALAPPDATA` environment variable:
@@ -110,7 +124,7 @@ Override with `--settings-path` and `--benchmark-path` if needed.
 | Global Illumination | HIGH, MEDIUM, LOW |
 | Ambient Occlusion | HIGH, MEDIUM, LOW |
 | Anti-Aliasing | SMAA High, SMAA Low, FXAA, Custom (TAA) |
-| Clouds | HIGH, MEDIUM, LOW, VERY LOW |
+| Clouds | HIGH, MEDIUM, LOW |
 | Fog | ENABLED |
 | Volumetrics | HIGH, MEDIUM, LOW |
 | Reflections | HIGH, MEDIUM, LOW |
