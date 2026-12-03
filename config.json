@@ -5,7 +5,7 @@
     "steam_app_id": "949230",
     "non_tested_defaults": {
         "MotionBlurQualitySettings": {"enabled": false, "sampleCount": 12},
-        "TextureQualitySettings": {"mipbias": 0, "filterMode": "Trilinear"}
+        "TextureQualitySettings": {"mipbias": 0, "terrainMipBias": 0, "terrainMipScale": 1, "filterMode": "Trilinear"}
     },
     "max_quality_values": {
         "DepthOfFieldQualitySettings": {"enabled": true, "nearSampleCount": 8, "nearMaxRadius": 7, "farSampleCount": 14, "farMaxRadius": 13, "resolution": "Half", "highQualityFiltering": true},
@@ -79,12 +79,11 @@
             "variants": {
                 "HIGH": {"volumetricCloudsEnabled": true, "distanceCloudsEnabled": true, "volumetricCloudsShadows": true, "distanceCloudsShadows": true},
                 "MEDIUM": {"volumetricCloudsEnabled": true, "distanceCloudsEnabled": true, "volumetricCloudsShadows": false, "distanceCloudsShadows": true},
-                "LOW": {"volumetricCloudsEnabled": false, "distanceCloudsEnabled": true, "volumetricCloudsShadows": false, "distanceCloudsShadows": false},
-                "VERY LOW": {"volumetricCloudsEnabled": false, "distanceCloudsEnabled": false, "volumetricCloudsShadows": false, "distanceCloudsShadows": false}
+                "LOW": {"volumetricCloudsEnabled": false, "distanceCloudsEnabled": true, "volumetricCloudsShadows": false, "distanceCloudsShadows": false}
             },
             "baseline": {"volumetricCloudsEnabled": false, "distanceCloudsEnabled": false, "volumetricCloudsShadows": false, "distanceCloudsShadows": false},
-            "labels": ["HIGH", "MEDIUM", "LOW", "VERY LOW", "DISABLED: BASELINE"],
-            "col_order": ["HIGH", "MEDIUM", "LOW", "VERY LOW"]
+            "labels": ["HIGH", "MEDIUM", "LOW", "DISABLED: BASELINE"],
+            "col_order": ["HIGH", "MEDIUM", "LOW"]
         },
         {
             "name": "Fog",
